@@ -2,11 +2,13 @@
 using namespace std;
 
 int main() {
-    int a, b;
-    cin >> a >> b;
-    while (b != 0){
-        a +=1;
-        b -=1;
+    int a;
+    double sum = 0;
+    cin >> a;
+    for (int i = 0; i < a; i++) {
+        double x;
+        cin >> x;
+        sum += x;
     }
-    cout << a;
+    cout << sum;
 }

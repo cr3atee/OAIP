@@ -1,13 +1,17 @@
 #include <iostream>
 using namespace std;
 
-int main()
-{
-    int x, i = 0;
-    cin >> x;
-    while(x != 0){
-        if (x > i) i=x;
-         cin >> x;
+int main() {
+    const size_t n = 6;
+    int a[n] {4, 2, 1, 7, 9, 3};
+    for (size_t i=0;i< n; i++) cout << a[i] << " ";
+
+    a[0] = ++a[i];
+    a[n-1] = --a[i];
+    for (size_t i=1;i< n-1; i++){
+        a[i] *= 2;
     }
-    cout << i;
+
+    for (size_t i=0;i< n; i++) cout << a[i] << " ";
+
 }
