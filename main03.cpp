@@ -1,33 +1,22 @@
-#include <fstream>
 #include <iostream>
 using namespace std;
 
 int main() {
-    ifstream fin{"data.txt"};
-    if(!fin){
-        cout << "Not found";
-        return 0;
-    }
-    size_t n;
-    fin >> n;
-    int* a = new int[n];
-    for (size_t i=0; i<n; ++i){
+	size_t m;
+	cin >> m;
 
+	int** a = new int*[m];
+	for(size_t i=0; i<m; ++i) a[i] = new int[m];
 
-        if (fin.eof()){
-            cout << "Not enough";
-            return 0;
-        }
-
-
-        if(!fin >> a[i]){
-            cout << "Err";
-            return 0;
+	for(size_t i=0; i<m; ++i) {
+		for(size_t j=0; j<m; ++j){
+        if (i == j) a[i][j] = 0;
+        else a[i][j] = 1;
         }
     }
 
-
-    for (size_t i=0; i<n; ++i){
-        cout << a[i] << " ";
+	for(size_t i=0; i<m; ++i) {
+		for(size_t j=0; j<m; ++j) cout << a[i][j] << "\t";
+		cout << "\n";
     }
 }
