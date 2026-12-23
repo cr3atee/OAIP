@@ -19,4 +19,6 @@ int main() {
 		for(size_t j=0; j<m; ++j) cout << a[i][j] << "\t";
 		cout << "\n";
     }
+    delete [] a;
+
 }

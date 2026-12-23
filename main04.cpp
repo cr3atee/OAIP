@@ -40,4 +40,6 @@ int main() {
     }
 
     cout << a[min_i][max_j];
+	delete [] a;
+
 }

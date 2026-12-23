@@ -2,18 +2,32 @@
 using namespace std;
 
 int main() {
-    size_t n;
-    cin >> n;
-    int a[20][20];
-    for (size_t i=0; i<n; i++){
-        for (size_t j=0; j<n; j++)
-            if (i == 0 or i == n-1 or j == 0 or j==n-1) a[i][j] = 1;
-            else a[i][j] = 0; 
-    }   
-    for (size_t i = 0; i < n; i++) {
-        for (size_t j = 0; j < n; j++) {
-            cout << a[i][j] << " ";
-        }
-        cout << "\n";
-    }
-}   
+	size_t n;
+	cin >> n;
+
+	double* a = new double[n];
+
+	for (size_t i = 0; i < n; ++i) {
+		cin >> a[i];
+	}
+
+	double b = a[0];
+	size_t max = 0;
+
+	for (size_t i = 0; i < n; ++i) {
+		size_t count = 0;
+		for (size_t j = 0; j < n; ++j) {
+			if (a[j] == a[i]) {
+				++count;
+			}
+		}
+		if (count > max) {
+			max = count;
+			b = a[i];
+		}
+	}
+
+	cout << b << "\n";
+
+	delete[] a;
+}
